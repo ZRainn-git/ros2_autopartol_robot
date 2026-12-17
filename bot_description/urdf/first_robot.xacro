@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro='http://www.ros.org/wiki/xacro' name="first_robot">
+    <xacro:macro name='base_link' params='length radius'>
+        <link name="base_link">
+        <!-- part description -->
+        <visual>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- cylinder description-->
+                <cylinder radius="${radius}" length="${length}"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='white'>
+                <color rgba="1.0 1.0 1.0 0.5"/>
+            </material>
+        </visual>
+        </link>
+    </xacro:macro>
+    
+
+    <xacro:macro name='IMU_link' params='IMU_name xyz'>
+    <!-- robot IMU part -->
+        <link name="${IMU_name}_link">
+        <!-- part description -->
+        <visual>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- box description-->
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='black'>
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+        </link>
+
+
+    <!-- Joint of Robot -->
+        <joint name="${IMU_name}_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+            <parent link="base_link"/>
+            <child link="${IMU_name}_link"/>
+        </joint>
+    </xacro:macro>
+
+    <xacro:base_link length='0.12' radius='0.1'/>
+    <xacro:IMU_link  IMU_name='imu_up' xyz='0.0 0.0 0.03'/>
+    <xacro:IMU_link  IMU_name='imu_down' xyz='0.0 0.0 -0.03'/>
+
+</robot>

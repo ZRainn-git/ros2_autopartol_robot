@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro='http://www.ros.org/wiki/xacro'>
+    <xacro:include filename="$(find bot_description)/urdf/rainbot/common_inertial.xacro"/>
+    <xacro:macro name='IMU_xacro' params='xyz'>
+    <!-- robot IMU part -->
+        <link name="IMU_link">
+        <!-- part description -->
+        <visual>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- box description-->
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='black'>
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+        <collision>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- box description-->
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='black'>
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </collision>
+
+        <xacro:box_inertia m='0.05' w='0.02' h='0.02' d='0.02'/>
+
+        </link>
+
+
+    <!-- Joint of Robot -->
+        <joint name="IMU_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+            <parent link="base_link"/>
+            <child link="IMU_link"/>
+        </joint>
+    </xacro:macro>
+
+</robot>

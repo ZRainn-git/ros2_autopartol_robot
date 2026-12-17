@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro='http://www.ros.org/wiki/xacro'>
+    <xacro:include filename="$(find bot_description)/urdf/rainbot/common_inertial.xacro"/>
+    <xacro:macro name='caster_xacro' params='caster_name xyz'>
+    <!-- robot IMU part -->
+        <link name="${caster_name}_link">
+        <!-- part description -->
+        <visual>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- box description-->
+                <sphere radius="0.016"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='yellow'>
+                <color rgba="1.0 1.0 0.0 0.8"/>
+            </material>
+        </visual>
+        <collision>
+            <!-- translation and rotation around center of shape -->
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+            <!-- shape -->
+            <geometry>
+                <!-- box description-->
+                <sphere radius="0.016"/>
+            </geometry>
+            <!-- texture and color -->
+            <material name='yellow'>
+                <color rgba="1.0 1.0 0.0 0.8"/>
+            </material>
+        </collision>
+
+        <xacro:sphere_inertia m='0.05' r='0.016'/>
+
+        </link>
+
+
+    <!-- Joint of Robot -->
+        <joint name="${caster_name}_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+            <parent link="base_link"/>
+            <child link="${caster_name}_link"/>
+        </joint>
+
+        <gazebo reference='${caster_name}_link'>
+            <mu1 value='0'/>
+            <mu2 value='0'/>
+            <kp value='1000000000.0'/>
+            <kd value='1.0'/>
+        </gazebo>
+    </xacro:macro>
+
+</robot>
